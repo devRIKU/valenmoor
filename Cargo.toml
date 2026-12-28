@@ -1,0 +1,47 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/world_core",
+    "crates/platform_adapter",
+    "crates/render_foundation",
+    "crates/physics_eval",
+    "crates/game_app",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+bevy = { version = "0.20.1", default-features = false }
+big_space = { version = "0.14.0-rc.0", default-features = false, features = ["std", "i64"] }
+bevy_rapier3d = { version = "0.37.0", default-features = false, features = ["dim3"] }
+noise = "0.9.0"
+meshopt-rs = "0.1.2"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tracing = "0.1"
+
+[profile.dev]
+opt-level = 0
+debug = 0
+codegen-units = 1
+
+[profile.dev.package."*"]
+opt-level = 0
+debug = 0
+codegen-units = 1
+
+[profile.release]
+opt-level = 2
+debug = 0
+codegen-units = 1
+
+[profile.wasm-release]
+inherits = "release"
+opt-level = "s"
+lto = false
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

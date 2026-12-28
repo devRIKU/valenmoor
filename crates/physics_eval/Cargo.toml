@@ -1,0 +1,11 @@
+[package]
+name = "physics_eval"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Rapier 3D (bevy_rapier3d) terrain heightfield & character capsule evaluation and benchmark harness."
+
+[dependencies]
+world_core = { path = "../world_core" }
+bevy = { workspace = true, features = ["bevy_asset", "bevy_color", "bevy_core_pipeline", "bevy_gizmos", "bevy_mesh", "bevy_pbr", "bevy_picking", "bevy_render", "bevy_window", "std"] }
+bevy_rapier3d = { workspace = true, features = ["dim3"] }

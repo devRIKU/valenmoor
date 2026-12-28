@@ -1,0 +1,23 @@
+[package]
+name = "platform_adapter"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Isolated platform-specific adapters for Browser (WASM/WebGPU/WebGL2) and Native targets."
+
+[dependencies]
+world_core = { path = "../world_core" }
+serde.workspace = true
+serde_json.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "0.2"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = [
+    "Window",
+    "Document",
+    "Location",
+    "Navigator",
+    "Performance",
+    "HtmlCanvasElement",
+] }

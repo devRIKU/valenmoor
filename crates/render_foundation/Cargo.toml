@@ -1,0 +1,26 @@
+[package]
+name = "render_foundation"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Cross-platform Bevy + wgpu rendering foundation: capability detection, clipmaps, terrain LODs, meshopt optimization, atmosphere, water, and medieval architecture."
+
+[dependencies]
+world_core = { path = "../world_core" }
+meshopt-rs.workspace = true
+serde.workspace = true
+bevy = { workspace = true, features = [
+    "bevy_asset",
+    "bevy_color",
+    "bevy_core_pipeline",
+    "bevy_image",
+    "bevy_light",
+    "bevy_material",
+    "bevy_mesh",
+    "bevy_pbr",
+    "bevy_post_process",
+    "bevy_render",
+    "bevy_shader",
+    "bevy_window",
+    "std",
+] }

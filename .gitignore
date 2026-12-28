@@ -1,0 +1,17 @@
+# Build & cache artifacts
+/target/
+**/target/
+/artifacts/
+/web/pkg-webgpu/
+/web/pkg-webgl2/
+/build_output.txt
+/cargo_check_output.txt
+/_check_mockup.js
+
+# Editor / OS / local agent skills
+.DS_Store
+Thumbs.db
+*.swp
+node_modules/
+.agents/
+skills-lock.json

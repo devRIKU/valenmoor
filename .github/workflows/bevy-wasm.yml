@@ -1,0 +1,42 @@
+name: Build Bevy WASM (Cloud — Zero Local Cache)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-wasm:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust & wasm32 target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Cache Cargo registry & build
+        uses: Swatinem/rust-cache@v2
+
+      - name: Install wasm-bindgen-cli
+        run: cargo install wasm-bindgen-cli --version 0.2.130 --locked
+
+      - name: Build WebGPU WASM
+        run: |
+          cargo build --profile wasm-release --target wasm32-unknown-unknown -p game_app --no-default-features --features webgpu
+          wasm-bindgen --out-dir web/pkg-webgpu --target web target/wasm32-unknown-unknown/wasm-release/game_app.wasm
+
+      - name: Build WebGL2 fallback WASM
+        run: |
+          cargo build --profile wasm-release --target wasm32-unknown-unknown -p game_app --no-default-features --features webgl2
+          wasm-bindgen --out-dir web/pkg-webgl2 --target web target/wasm32-unknown-unknown/wasm-release/game_app.wasm
+
+      - name: Upload Bevy WASM bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: valenmoor-bevy-wasm
+          path: |
+            web/index.html
+            web/boot.js
+            web/pkg-webgpu/
+            web/pkg-webgl2/

@@ -1,0 +1,34 @@
+[package]
+name = "game_app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Cross-platform browser-first & native medieval fantasy open-world Bevy application."
+
+[features]
+default = ["native"]
+native = [
+    "bevy/3d",
+    "bevy/ui",
+    "big_space/multi_threaded",
+]
+webgpu = [
+    "bevy/3d",
+    "bevy/ui",
+    "bevy/web",
+    "bevy/webgpu",
+]
+webgl2 = [
+    "bevy/3d",
+    "bevy/ui",
+    "bevy/web",
+    "bevy/webgl2",
+]
+
+[dependencies]
+world_core = { path = "../world_core" }
+platform_adapter = { path = "../platform_adapter" }
+render_foundation = { path = "../render_foundation" }
+physics_eval = { path = "../physics_eval" }
+bevy.workspace = true
+big_space.workspace = true

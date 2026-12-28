@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Valenmoor — Bevy / wgpu Open World Engine</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #101722;
+        color: #eef2f7;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      }
+      canvas {
+        display: block;
+        width: 100vw !important;
+        height: 100vh !important;
+        outline: none;
+      }
+      #boot-overlay {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at 50% 35%, #1c2a3f 0%, #0d131d 75%);
+        z-index: 20;
+        transition: opacity 0.35s ease;
+      }
+      #boot-overlay.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .boot-card {
+        padding: 24px 32px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(15, 23, 34, 0.85);
+        border-radius: 10px;
+        max-width: 460px;
+        text-align: center;
+      }
+      .boot-title {
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        margin-bottom: 8px;
+      }
+      .boot-status {
+        font-size: 13px;
+        color: #9cb3cc;
+        line-height: 1.5;
+      }
+      .boot-error {
+        margin-top: 12px;
+        color: #ff8e8e;
+        font-size: 12px;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="boot-overlay">
+      <div class="boot-card">
+        <div class="boot-title">VALENMOOR</div>
+        <div id="boot-status" class="boot-status">Probing browser graphics capabilities (WebGPU / WebGL2)...</div>
+        <div id="boot-error" class="boot-error"></div>
+      </div>
+    </div>
+    <script type="module" src="./boot.js"></script>
+  </body>
+</html>
